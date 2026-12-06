@@ -31,7 +31,7 @@
             "ratingValue": "5.0",
             "reviewCount": "915"
         },
-        "image": "https://razdolie-kam.ru/photos/fon1.jpg",
+        "image": "https://razdolie-kam.ru/photos/fon1-mob.jpg",
         "url": "https://razdolie-kam.ru"
         }
     </script>
@@ -40,1425 +40,23 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <!-- ===== ПРЕДЗАГРУЗКА ДЛЯ УСКОРЕНИЯ ===== -->
-    <link rel="preload" href="photos/fon1.jpg" as="image">
+    <link rel="preload" href="photos/fon1-mob.jpg" as="image">
     <link rel="preload" href="photos/logo.png" as="image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
 
-    <style>
-        /* 1. ОБНУЛЕНИЕ И ОСНОВНЫЕ СТИЛИ */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            max-width: 100%;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f5faf0;
-            color: #1c2f1a;
-            line-height: 1.4;
-            scroll-behavior: smooth;
-        }
-
-        .container {
-            max-width: 100%;
-            margin: 0 auto;
-            padding: 0 24px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* 2. ШАПКА И НАВИГАЦИЯ */
-        header {
-            background: #0f2b0f;
-            box-shadow: 0 6px 18px rgba(0, 20, 0, 0.2);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .logo-img {
-            height: 60px;
-            width: auto;
-            max-width: 140px;
-            object-fit: contain;
-            border-radius: 12px;
-            background: #5f9e4b;
-            padding: 4px 10px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .logo-text {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #e9f5db;
-            letter-spacing: -0.5px;
-        }
-
-        .logo-text span {
-            color: #c9e24b;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 8px;
-        }
-
-        .nav-links a {
-            color: #e1f0d5;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.2s;
-            font-size: 0.9rem;
-            padding: 6px 12px;
-            white-space: nowrap;
-        }
-
-        .nav-links a:hover {
-            color: #f9e45b;
-        }
-
-        /* 3. КНОПКИ */
-        .btn-outline-green {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4em;
-            border: 1px solid #b9df7e;
-            padding: 0.5em 0.9em;
-            border-radius: 40px;
-            background: transparent;
-            color: #e9ffcf;
-            font-weight: 600;
-            transition: 0.2s;
-            line-height: 1.2;
-            font-size: 0.9rem;
-        }
-
-        .btn-outline-green i,
-        .btn-outline-green img {
-            display: block;
-            flex-shrink: 0;
-        }
-
-        .btn-outline-green img {
-            height: 1em;
-            width: auto;
-        }
-
-        .btn-outline-green:hover {
-            background: #b9df7e;
-            color: #0f2b0f;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #7cb45e, #5f9e4b);
-            padding: 12px 24px;
-            border-radius: 60px;
-            font-weight: 700;
-            color: #1f3a1a;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
-            border: none;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            background: linear-gradient(135deg, #86c46a, #4f8a3c);
-            color: #fff;
-        }
-
-        .rating-link {
-            background: #497e2c;
-            padding: 8px 18px;
-            border-radius: 60px;
-            font-weight: 700;
-            color: #fff;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
-            border: none;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        .rating-link:hover {
-            transform: translateY(-3px);
-            background: #497e2c;
-            color: #f9e45b;
-        }
-
-        .btn-prices {
-            background: #5f9e4b;
-            color: #0f2b0f !important;
-            border-color: #c9e24b;
-        }
-
-        /* 4. ГЛАВНЫЙ ЭКРАН (HERO) */
-        .hero {
-            position: relative;
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            border-bottom: 5px solid #aad66c;
-            overflow: hidden;
-        }
-
-        .slideshow-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .slideshow-bg img {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1.5s ease-in-out;
-        }
-
-        .slideshow-bg img.active {
-            opacity: 1;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(105deg, rgba(20, 55, 15, 0.75), rgba(10, 35, 8, 0.65));
-            z-index: 2;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            max-width: 720px;
-            color: #fff;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-            text-align: left;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            letter-spacing: -1px;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 32px;
-            font-weight: 400;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        /* 5. СЕКЦИИ И ЗАГОЛОВКИ */
-        section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            font-size: 2.4rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 56px;
-            color: #2c6e2c;
-            position: relative;
-            width: 100%;
-        }
-
-        .section-title:after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: #8fc96b;
-            margin: 16px auto 0;
-            border-radius: 4px;
-        }
-
-        /* 6. СЛАЙДЕРЫ В КАРТОЧКАХ */
-        .card-slider {
-            position: relative;
-            overflow: hidden;
-            border-radius: 28px 28px 0 0;
-            aspect-ratio: 4 / 3;
-            background: #2a3d24;
-        }
-
-        .card-slider .slider-track {
-            display: flex;
-            transition: transform 0.6s ease-in-out;
-            height: 100%;
-        }
-
-        .card-slider .slider-slide {
-            min-width: 100%;
-            flex-shrink: 0;
-        }
-
-        .card-slider .slider-track img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            flex-shrink: 0;
-            display: block;
-        }
-
-        .card-slider .slider-dots {
-            position: absolute;
-            bottom: 12px;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            z-index: 2;
-        }
-
-        .card-slider .slider-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.6);
-            cursor: pointer;
-            border: none;
-            padding: 0;
-            transition: 0.3s;
-            margin: 0 2px;
-        }
-
-        .card-slider .slider-dot.active {
-            background: #5f9e4b;
-            width: 25px;
-            border-radius: 10px;
-        }
-
-        /* 7. СЕТКИ И КАРТОЧКИ */
-        .grid-3,
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background: #fff;
-            border-radius: 28px;
-            overflow: hidden;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-            transition: 0.25s;
-            border: 1px solid #deefcf;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 30px rgba(80, 110, 40, 0.15);
-        }
-
-        .card-img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            display: block;
-        }
-
-        .card-content {
-            padding: 24px 20px 28px;
-        }
-
-        .card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 12px;
-            color: #2a732a;
-        }
-
-        .card p {
-            color: #3a4a33;
-            line-height: 1.5;
-        }
-
-        .badge {
-            background: #eaffdd;
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #497e2c;
-            margin-top: 14px;
-        }
-
-        /* 8. ПРЕИМУЩЕСТВА (ИКОНКИ) */
-        .features-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .feature-item {
-            background: #ebf5e2;
-            padding: 18px 26px;
-            border-radius: 60px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1rem;
-            box-shadow: 0 2px 6px rgba(90, 120, 50, 0.1);
-            color: #2b5927;
-        }
-
-        .feature-item i {
-            font-size: 1.5rem;
-            color: #5b9e3a;
-        }
-
-        /* 9. ОТЗЫВЫ И ПРЕМИИ */
-        .reviews-slider {
-            overflow: hidden;
-            border-radius: 32px;
-        }
-
-        .reviews-slider .slider-track {
-            display: flex;
-            transition: transform 0.6s ease-in-out;
-        }
-
-        .reviews-slider .slider-slide {
-            min-width: 100%;
-            flex-shrink: 0;
-            padding: 0 4px;
-            max-width: 100%;
-            overflow: hidden;
-        }
-
-        .reviews-slider .slider-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 16px;
-        }
-
-        .reviews-slider .slider-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #c4d9b6;
-            cursor: pointer;
-            border: none;
-            padding: 0;
-            transition: 0.3s;
-        }
-
-        .reviews-slider .slider-dot.active {
-            background: #5f9e4b;
-            width: 24px;
-            border-radius: 10px;
-        }
-
-        .review-card {
-            background: #fff;
-            padding: 28px;
-            border-radius: 32px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-            border: 1px solid #d9eaca;
-            max-width: 100%;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .stars {
-            color: #ffbc3c;
-            margin-bottom: 16px;
-            font-size: 1.3rem;
-        }
-
-        .review-text {
-            font-style: italic;
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 16px;
-            color: #2a3d24;
-            max-width: 100%;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
-
-        .review-author {
-            font-weight: 700;
-            margin-top: 8px;
-            color: #537a35;
-        }
-
-        .review-date {
-            font-size: 0.7rem;
-            color: #537a35;
-            margin-top: 8px;
-        }
-
-        .award-badge {
-            background: #e4f5d4;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 26px;
-            border-radius: 80px;
-            margin: auto 0;
-            width: fit-content;
-            font-weight: 600;
-            color: #376d1c;
-            font-size: 1.3rem;
-        }
-
-        .reviews-layout {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 30px;
-        }
-
-        .reviews-layout .reviews-slider {
-            flex: 2 1 300px;
-            min-width: 280px;
-            max-width: 700px;
-        }
-
-        .reviews-layout .awards-block {
-            flex: 0 1 auto;
-            min-width: 200px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-        }
-
-        /* 10. ВИДЕО */
-        .video-container {
-            position: relative;
-            width: 100%;
-            border-radius: 32px;
-            overflow: hidden;
-            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
-            aspect-ratio: 9 / 16;
-            background: #2a3d24;
-        }
-
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* 11. КОНТАКТЫ */
-        .contact-flex {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 48px;
-            background: #ecf5e4;
-            border-radius: 48px;
-            padding: 32px 28px;
-        }
-
-        .contact-info {
-            flex: 1.2;
-        }
-
-        .contact-item {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 10px;
-            margin: 16px 0;
-        }
-
-        .contact-item i {
-            width: 28px;
-            font-size: 1.3rem;
-            color: #416623;
-            flex-shrink: 0;
-        }
-
-        .contact-item .contact-label {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .contact-item .contact-value {
-            display: block;
-            width: 100%;
-            padding-left: 38px;
-            font-size: 1rem;
-            color: #1c2f1a;
-        }
-
-        .contact-item .contact-value a {
-            color: #4a8430;
-            text-decoration: none;
-        }
-
-        .contact-item .contact-value a:hover {
-            text-decoration: underline;
-        }
-
-        .map-placeholder {
-            flex: 1;
-            background: #d0e2bd;
-            border-radius: 32px;
-            overflow: hidden;
-            height: 320px;
-        }
-
-        .map-placeholder iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        /* 12. ПОДВАЛ */
-        footer {
-            background: #0f2b0f;
-            color: #e2f0d3;
-            padding: 30px 0;
-            text-align: center;
-        }
-
-        /* 13. АНИМАЦИИ ПРИ СКРОЛЛЕ */
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-
-        .animate-on-scroll.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .animate-on-scroll:nth-child(1) {
-            transition-delay: 0.1s;
-        }
-
-        .animate-on-scroll:nth-child(2) {
-            transition-delay: 0.15s;
-        }
-
-        .animate-on-scroll:nth-child(3) {
-            transition-delay: 0.2s;
-        }
-
-        .animate-on-scroll:nth-child(4) {
-            transition-delay: 0.25s;
-        }
-
-        .animate-on-scroll:nth-child(5) {
-            transition-delay: 0.3s;
-        }
-
-        .animate-on-scroll:nth-child(6) {
-            transition-delay: 0.35s;
-        }
-
-        .animate-on-scroll:nth-child(7) {
-            transition-delay: 0.4s;
-        }
-
-        .animate-on-scroll:nth-child(8) {
-            transition-delay: 0.45s;
-        }
-
-        .animate-on-scroll:nth-child(9) {
-            transition-delay: 0.5s;
-        }
-
-        /* 14. КЛИКАБЕЛЬНЫЕ КАРТОЧКИ (ДОМИКИ) */
-        .card-link {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            border-radius: 0 0 28px 28px;
-        }
-
-        .card-link:hover {
-            background-color: #f0f8ea;
-        }
-
-        .card-link:active {
-            background-color: #e0f0d0;
-        }
-
-        .card:hover {
-            transform: none !important;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08) !important;
-        }
-
-        /* ===== ЛАЙТБОКС С ЗУМОМ ===== */
-        .lightbox {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 10000;
-            overflow: hidden;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: none;
-        }
-
-        .lightbox.active {
-            display: block;
-        }
-
-        .lightbox-stage {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: grab;
-            overflow: hidden;
-            perspective: 1200px;
-        }
-
-        .lightbox-stage.grabbing {
-            cursor: grabbing;
-        }
-
-        .lightbox-img {
-            max-width: 95%;
-            max-height: 95%;
-            object-fit: contain;
-            user-select: none;
-            -webkit-user-drag: none;
-            transform-origin: center center;
-            will-change: transform;
-            pointer-events: none;
-            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
-        }
-
-        .lightbox-img.dragging {
-            transition: none !important;
-        }
-
-        /* Анимация ухода влево */
-        .lightbox-img.slide-out-left {
-            transform: translateX(-120%) scale(1);
-            opacity: 0;
-            transition: transform 0.3s ease-in, opacity 0.3s ease-in;
-        }
-
-        /* Анимация ухода вправо */
-        .lightbox-img.slide-out-right {
-            transform: translateX(120%) scale(1);
-            opacity: 0;
-            transition: transform 0.3s ease-in, opacity 0.3s ease-in;
-        }
-
-        /* Анимация прихода слева */
-        .lightbox-img.slide-in-left {
-            transform: translateX(-120%) scale(1);
-            opacity: 0;
-            transition: none;
-        }
-
-        /* Анимация прихода справа */
-        .lightbox-img.slide-in-right {
-            transform: translateX(120%) scale(1);
-            opacity: 0;
-            transition: none;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 3rem;
-            color: #fff;
-            cursor: pointer;
-            z-index: 10002;
-            line-height: 1;
-            transition: 0.2s;
-        }
-
-        .lightbox-close:hover {
-            color: #c9e24b;
-            transform: scale(1.1);
-        }
-
-        .lightbox-prev,
-        .lightbox-next {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 3rem;
-            color: #fff;
-            cursor: pointer;
-            z-index: 10002;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 50%;
-            transition: 0.2s;
-        }
-
-        .lightbox-prev {
-            left: 20px;
-        }
-
-        .lightbox-next {
-            right: 20px;
-        }
-
-        .lightbox-prev:hover,
-        .lightbox-next:hover {
-            background: rgba(0, 0, 0, 0.7);
-            color: #c9e24b;
-        }
-
-        .lightbox-counter {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #fff;
-            font-size: 1rem;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 6px 16px;
-            border-radius: 20px;
-            z-index: 10002;
-        }
-
-        /* ===== FULLSCREEN ВИДЕО С ЧЁРНЫМИ ПОЛОСАМИ ===== */
-
-        /* Стандартное видео */
-        .video-container video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Fullscreen — сохраняем пропорции */
-        video:fullscreen {
-            object-fit: contain !important;
-            background: #000 !important;
-        }
-
-        video:-webkit-full-screen {
-            object-fit: contain !important;
-            background: #000 !important;
-        }
-
-        video:-moz-full-screen {
-            object-fit: contain !important;
-            background: #000 !important;
-        }
-
-        video:-ms-fullscreen {
-            object-fit: contain !important;
-            background: #000 !important;
-        }
-
-        /* Контейнер в fullscreen */
-        .video-container:fullscreen {
-            background: #000 !important;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .video-container:fullscreen video {
-            width: auto !important;
-            height: 100% !important;
-            max-width: 100%;
-            object-fit: contain !important;
-        }
-
-        @media (max-width: 768px) {
-
-            .lightbox-prev,
-            .lightbox-next {
-                font-size: 2rem;
-                width: 44px;
-                height: 44px;
-            }
-
-            .lightbox-close {
-                font-size: 2.5rem;
-                top: 15px;
-                right: 20px;
-            }
-        }
-
-        /* ===== СТИЛИ ДЛЯ АКЦИИ НА ГЛАВНОЙ ===== */
-        .badge-promo {
-            background: #d9534f;
-            color: #fff;
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-top: 14px;
-        }
-
-        .price-old-home {
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: #88a078;
-            text-decoration: line-through;
-            text-decoration-color: #d9534f;
-            text-decoration-thickness: 2px;
-            margin-right: 4px;
-        }
-
-        /* ===== АНИМАЦИЯ ЦЕН ===== */
-        .price-anim-wrapper {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-weight: 800;
-            margin-top: 12px;
-            background: rgba(0, 0, 0, 0.15);
-            padding: 8px 16px;
-            border-radius: 40px;
-            max-width: 100%;
-        }
-
-        .price-anim-old {
-            position: relative;
-            font-size: 1.3rem;
-            color: rgba(255, 255, 255, 0.7);
-            white-space: nowrap;
-            /* Запрет переноса для старых цифр */
-        }
-
-        /* Линия перечеркивания */
-        .price-anim-old::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            width: 0%;
-            height: 3px;
-            background-color: #ffeb3b;
-            transform: translateY(-50%) rotate(-5deg);
-            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-            border-radius: 2px;
-        }
-
-        .price-anim-new {
-            font-size: 2rem;
-            color: #ffeb3b;
-            white-space: nowrap;
-            /* Запрет переноса для новых цифр */
-            /* Возвращаем анимацию */
-            opacity: 0;
-            transform: scale(0.5);
-            transition: opacity 0.8s ease 1.2s, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1.2s;
-        }
-
-        /* Запуск анимации при появлении на экране */
-        .animate-on-scroll.visible .price-anim-old::after {
-            width: 100%;
-        }
-
-        .animate-on-scroll.visible .price-anim-new {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* Мобильная адаптация (уменьшаем размеры, но сохраняем анимацию) */
-        @media (max-width: 400px) {
-            .price-anim-wrapper {
-                gap: 6px;
-                padding: 6px 12px;
-            }
-
-            .price-anim-old {
-                font-size: 1.1rem;
-            }
-
-            .price-anim-new {
-                font-size: 1.6rem;
-            }
-        }
-
-        /* Уменьшаем заголовок акции на телефонах */
-        @media (max-width: 500px) {
-            #promo-title {
-                font-size: 1.25rem !important;
-                letter-spacing: 0.5px !important;
-                white-space: nowrap !important;
-            }
-        }
-
-        @media (max-width: 330px) {
-            #promo-title {
-                font-size: 0.9rem !important;
-                letter-spacing: 0px !important;
-                white-space: nowrap !important;
-            }
-        }
-
-        /* 15. АДАПТИВ (ВСЁ В ОДНОМ МЕСТЕ) */
-
-        /* --- Планшет и ПК --- */
-        @media (min-width: 769px) {
-            .nav-links {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-                gap: 8px;
-            }
-
-            .nav-main,
-            .nav-secondary {
-                display: inline-flex;
-                gap: 8px;
-            }
-
-            .contact-item {
-                flex-wrap: nowrap;
-                align-items: center;
-                gap: 10px;
-                margin: 16px 0;
-            }
-
-            .contact-item i {
-                width: 28px;
-                font-size: 1.3rem;
-                flex-shrink: 0;
-            }
-
-            .contact-item .contact-label {
-                flex-shrink: 0;
-                font-size: 1rem;
-            }
-
-            .contact-item .contact-value {
-                display: inline;
-                width: auto;
-                padding-left: 0;
-                font-size: 1rem;
-                flex: 1;
-            }
-        }
-
-        /* --- Промежуточные разрешения --- */
-        @media (min-width: 655px) and (max-width: 967px) {
-            .grid-3 {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                justify-items: center;
-            }
-
-            .grid-3 .card:last-child {
-                grid-column: 1 / -1;
-                max-width: 50%;
-                justify-self: center;
-            }
-        }
-
-        @media (min-width: 967px) and (max-width: 1279px) {
-            .grid-4 {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-                justify-items: center;
-                max-width: 800px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .grid-4 .card {
-                max-width: 340px;
-                width: 100%;
-            }
-        }
-
-        /* --- Большие экраны --- */
-        @media (max-width: 1092px) {
-            .hero h1 {
-                font-size: 2.7rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .navbar {
-                flex-direction: column;
-            }
-
-            .logo-area {
-                justify-content: center;
-                width: 100%;
-            }
-
-            .contact-flex {
-                gap: 24px;
-                padding: 24px 20px;
-            }
-
-            .award-badge {
-                padding: 12px 26px;
-                font-size: 1.1rem;
-            }
-        }
-
-        /* --- Планшет --- */
-        @media (max-width: 979px) {
-            .reviews-layout {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .reviews-layout .reviews-slider {
-                width: 100%;
-                max-width: 100%;
-                flex: none;
-            }
-
-            .reviews-layout .awards-block {
-                width: 100%;
-                flex: none;
-                align-items: center;
-            }
-        }
-
-        @media (max-width: 898px) {
-            .contact-flex {
-                flex-direction: column;
-            }
-
-            .map-placeholder {
-                width: 100%;
-                height: 280px;
-                min-height: 280px;
-                order: 2;
-            }
-
-            .contact-info {
-                order: 1;
-            }
-
-            .map-placeholder iframe {
-                height: 280px !important;
-            }
-        }
-
-        /* --- Мобильные --- */
-        @media (max-width: 834px) {
-            .nav-links {
-                flex-direction: column;
-                align-items: center;
-                gap: 8px;
-            }
-
-            .nav-main,
-            .nav-secondary {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 8px;
-                width: 100%;
-            }
-
-            .nav-links a {
-                font-size: 0.85rem;
-                padding: 6px 10px;
-            }
-        }
-
-        @media (max-width: 830px) {
-            .btn-outline-green {
-                font-size: 0.85rem;
-                padding: 0.4em 0.8em;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .contact-item {
-                gap: 8px;
-                margin: 14px 0;
-            }
-
-            .contact-item i {
-                width: 22px;
-                font-size: 1.1rem;
-            }
-
-            .contact-item .contact-label {
-                font-size: 0.95rem;
-            }
-
-            .contact-item .contact-value {
-                padding-left: 32px;
-                font-size: 0.92rem;
-            }
-
-            .reviews-slider .slider-dots {
-                margin-top: 12px;
-            }
-
-            .reviews-slider {
-                max-width: 100%;
-                margin: 0;
-                padding: 0 4px;
-            }
-
-            .card-slider,
-            .card-img {
-                aspect-ratio: 1 / 1 !important;
-            }
-
-            .card-slider .slider-track img {
-                aspect-ratio: 1 / 1 !important;
-                object-fit: cover !important;
-            }
-        }
-
-        @media (max-width: 700px) {
-            .hero-content .awards-wrapper {
-                flex-direction: column !important;
-                align-items: flex-start !important;
-                width: 100%;
-            }
-
-            .hero-content .awards-wrapper span,
-            .hero-content .awards-wrapper a {
-                width: auto;
-            }
-
-            #contacts {
-                padding-bottom: 20px;
-            }
-
-            #questions {
-                padding-top: 40px;
-            }
-
-            #video>div>div {
-                justify-content: center;
-            }
-
-            #video .video-container {
-                max-width: 300px;
-                margin: 0 auto;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .hero-buttons a {
-                text-align: center;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-        }
-
-        @media (max-width: 650px) {
-
-            .nav-main,
-            .nav-secondary {
-                gap: 7px;
-            }
-
-            .nav-main a,
-            .nav-secondary a {
-                font-size: 0.8rem;
-                padding: 5px 9px;
-            }
-
-            .btn-outline-green {
-                font-size: 0.8rem;
-                padding: 0.35em 0.7em;
-            }
-        }
-
-        @media (max-width: 550px) {
-            #questions div:last-child {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            #questions a {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 509px) {
-            #stat-modal {
-                flex-direction: column !important;
-                gap: 12px !important;
-                padding: 16px 20px !important;
-                max-width: 92% !important;
-                text-align: center;
-            }
-
-            #stat-modal button {
-                width: auto !important;
-                padding: 8px 24px !important;
-                font-size: 0.85rem !important;
-                align-self: center;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .contact-item i {
-                width: 20px;
-                font-size: 1rem;
-            }
-
-            .contact-item .contact-label {
-                font-size: 0.9rem;
-            }
-
-            .contact-item .contact-value {
-                padding-left: 28px;
-                font-size: 0.85rem;
-            }
-
-            .review-text {
-                font-size: 1rem;
-            }
-
-            .award-badge {
-                padding: 12px 23px;
-                gap: 14px;
-            }
-
-            .nav-main a,
-            .nav-secondary a {
-                font-size: 0.65rem;
-                padding: 4px 6px;
-            }
-
-            .btn-outline-green {
-                font-size: 0.75rem;
-                padding: 0.3em 0.6em;
-            }
-
-            .btn-primary {
-                font-size: 0.9rem;
-            }
-        }
-
-        @media (max-width: 806px) {
-            #stat-modal {
-                width: 92% !important;
-                max-width: 92% !important;
-                min-width: 0 !important;
-                padding: 14px 18px !important;
-            }
-
-            #stat-modal div:first-of-type {
-                font-size: 1rem !important;
-            }
-
-            #stat-modal div:nth-of-type(2) {
-                font-size: 0.85rem !important;
-            }
-
-            #stat-modal button {
-                font-size: 0.85rem !important;
-                padding: 6px 24px !important;
-            }
-        }
-
-        @media (max-width: 365px) {
-            .btn-primary {
-                font-size: 0.78rem;
-                padding: 12px 15px;
-            }
-        }
-    </style>
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function (m, e, t, r, i, k, a) {
-            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+            m[i] = m[i] || function () {(m[i].a = m[i].a || []).push(arguments)};
             m[i].l = 1 * new Date();
-            for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) {return;} }
             k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
         })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=110847285', 'ym');
 
-        ym(110847285, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+        ym(110847285, 'init', {ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true});
     </script>
     <noscript>
         <div><img src="https://mc.yandex.ru/watch/110847285" style="position:absolute; left:-9999px;" alt="" /></div>
@@ -1466,7 +64,7 @@
     <!-- /Yandex.Metrika counter -->
 </head>
 
-<body>
+<body class="page-home">
     <!-- ===== ШАПКА ===== -->
     <header>
         <div class="container">
@@ -1508,18 +106,13 @@
     <main>
         <!-- ГЕРОЙ -->
         <div class="hero">
-            <div class="slideshow-bg">
-                <img src="photos/fon1.jpg" alt="Фон 1" class="active">
-                <img src="photos/fon2.jpg" alt="Фон 2">
-                <img src="photos/fon3.jpg" alt="Фон 3">
-                <img src="photos/fon4.jpg" alt="Фон 4">
-                <img src="photos/fon5.jpg" alt="Фон 5">
-                <img src="photos/fon6.jpg" alt="Фон 6">
-            </div>
-            <div class="container">
+            <div class="slideshow-bg" id="dynamic-slideshow"></div>
+            <div class="container-gl">
                 <div class="hero-content">
+                    <p class="hero-eyebrow">КАМЫШИН</p>
                     <h1>Территория отдыха «Раздолье»</h1>
-                    <p>Камышин · Берег реки Камышинки · Идеальное место для отдыха.</p>
+                    <p style="max-width: 500px;">Песчаный пляж, уютные домики и беседки для семейного отдыха и больших
+                        компаний.</p>
                     <div class="hero-buttons">
                         <a href="prices.html" class="btn-primary"><i class="fas fa-tag"></i> Смотреть цены</a>
                         <a href="#contacts" class="btn-primary"><i class="fas fa-calendar-check"></i> Забронировать</a>
@@ -1561,7 +154,7 @@
                 </div>
 
                 <div
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 900px; margin: 0 auto 40px;">
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 910px; margin: 0 auto 40px;">
 
                     <div class="animate-on-scroll"
                         style="background: #ebf5e2; padding: 20px 24px; border-radius: 20px; display: flex; align-items: center; gap: 14px;">
@@ -1968,15 +561,10 @@
                         <div class="slider-dots" id="dots-reviews"></div>
                     </div>
                     <div class="awards-block">
-                        <div class="award-badge animate-on-scroll">
-                            <img src="photos/Яндекс.png" alt="📍"
-                                style="height: 25px; width: auto; vertical-align: middle;">
-                            «Хорошее место» от Яндекс Карт — 2026
-                        </div>
-                        <div class="award-badge animate-on-scroll">
-                            <img src="photos/Яндекс.png" alt="📍"
-                                style="height: 25px; width: auto; vertical-align: middle;">
-                            «Хорошее место» от Яндекс Карт — 2025
+                        <div class="award-badge animate-on-scroll"
+                            style="background: transparent; box-shadow: none; padding: 0; width: 100%; display: flex; justify-content: center;">
+                            <img src="photos/Яндекс1.png" alt="Награда Яндекс Карт «Хорошее место» 2026"
+                                style="width: 100%; max-width: 200px; height: auto; object-fit: contain;">
                         </div>
                     </div>
                 </div>
@@ -2110,19 +698,55 @@
             </div>`;
         }
 
-        // 2. СЛАЙД-ШОУ (ФОН ГЕРОЯ)
-        let slideIndex = 0;
-        const slides = document.querySelectorAll('.slideshow-bg img');
+        // 2. УМНОЕ СЛАЙД-ШОУ (Разные фото для ПК и телефона)
+        (function () {
+            const container = document.getElementById('dynamic-slideshow');
+            if (!container) return;
 
-        function showSlides() {
-            if (slides.length === 0) return;
-            slides.forEach(slide => slide.classList.remove('active'));
-            slideIndex = (slideIndex + 1) % slides.length;
-            slides[slideIndex].classList.add('active');
-            setTimeout(showSlides, 10000);
-        }
+            const isMobile = window.matchMedia('(max-width: 834px)').matches;
+            let images = [];
 
-        if (slides.length > 0) setTimeout(showSlides, 10000);
+            if (isMobile) {
+                // Для телефона
+                images = ['photos/fon1-mob.jpg', 'photos/fon2.jpg', 'photos/fon3.jpg', 'photos/fon4.jpg', 'photos/fon5.jpg', 'photos/fon6.jpg'];
+            } else {
+                // Для ПК
+                images = ['photos/fon1-desk.jpg', 'photos/fon2.jpg', 'photos/fon3.jpg', 'photos/fon4.jpg', 'photos/fon5.jpg', 'photos/fon6.jpg'];
+            }
+
+            images.forEach((src, index) => {
+                const img = document.createElement('img');
+                img.src = src;
+                // Если картинка не загрузится (например, fon1-mob.jpg нет), скрипт спрячет её
+                img.onerror = function () {
+                    this.style.display = 'none';
+                    this.classList.remove('active');
+                    // И включит следующую доступную картинку в списке
+                    const nextImg = container.querySelectorAll('img')[index + 1];
+                    if (nextImg) nextImg.classList.add('active');
+                };
+
+                if (index === 0) img.classList.add('active');
+                container.appendChild(img);
+            });
+
+            const slides = container.querySelectorAll('img');
+            if (slides.length > 1) {
+                let currentIndex = 0;
+                function nextSlide() {
+                    // Пропускаем битые картинки при переключении
+                    if (slides[currentIndex]) slides[currentIndex].classList.remove('active');
+
+                    do {
+                        currentIndex = (currentIndex + 1) % slides.length;
+                    } while (slides[currentIndex].style.display === 'none');
+
+                    slides[currentIndex].classList.add('active');
+                    setTimeout(nextSlide, 10000);
+                }
+                setTimeout(nextSlide, 10000);
+            }
+        })();
 
         // 3. ЛОГОТИП (ЗАГЛУШКА)
         const logoImg = document.querySelector('.logo-img');
@@ -2141,7 +765,7 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('visible');
                 });
-            }, { threshold: 0.1 });
+            }, {threshold: 0.1});
             elements.forEach(el => observer.observe(el));
         });
 
@@ -2151,21 +775,20 @@
             backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
         });
         backToTop.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({top: 0, behavior: 'smooth'});
         });
 
         // 6. КНОПКА "ПОДЕЛИТЬСЯ"
         document.getElementById('share-btn').addEventListener('click', function () {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'База отдыха «Раздолье»',
-                    text: 'Отличное место для отдыха в Камышине!',
-                    url: 'https://razdolie-kam.ru'
-                });
+            const data = {
+                title: 'База отдыха «Раздолье»',
+                text: 'Отличное место для отдыха в Камышине!',
+                url: 'https://razdolie-kam.ru'
+            };
+            if (navigator.share && navigator.canShare && navigator.canShare(data)) {
+                navigator.share(data).catch(() => { });
             } else {
-                var url = 'https://razdolie-kam.ru';
-                var text = 'Отличное место для отдыха в Камышине!';
-                window.open('https://vk.com/share.php?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(text), '_blank');
+                window.open('https://vk.com/share.php?url=' + encodeURIComponent(data.url) + '&title=' + encodeURIComponent(data.text), '_blank');
             }
         });
 
@@ -2196,7 +819,7 @@
                         var dot = document.createElement('button');
                         dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
                         dot.setAttribute('data-index', i);
-                        dot.addEventListener('click', function () { goToSlide(i); });
+                        dot.addEventListener('click', function () {goToSlide(i);});
                         dotsContainer.appendChild(dot);
                     });
 
@@ -2211,7 +834,7 @@
                         resetAutoSlide();
                     }
 
-                    function nextSlide() { goToSlide((currentIndex + 1) % slides.length); }
+                    function nextSlide() {goToSlide((currentIndex + 1) % slides.length);}
                     function resetAutoSlide() {
                         clearInterval(autoSlide);
                         autoSlide = setInterval(nextSlide, interval);
@@ -2219,7 +842,7 @@
 
                     resetAutoSlide();
 
-                    wrapper.addEventListener('mouseenter', function () { clearInterval(autoSlide); });
+                    wrapper.addEventListener('mouseenter', function () {clearInterval(autoSlide);});
                     wrapper.addEventListener('mouseleave', resetAutoSlide);
 
                     var touchStartX = 0;
@@ -2454,8 +1077,8 @@
 
             // ===== КНОПКИ =====
             closeBtn.addEventListener('click', closeLightbox);
-            prevBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(currentIndex - 1, -1); });
-            nextBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(currentIndex + 1, 1); });
+            prevBtn.addEventListener('click', function (e) {e.stopPropagation(); showSlide(currentIndex - 1, -1);});
+            nextBtn.addEventListener('click', function (e) {e.stopPropagation(); showSlide(currentIndex + 1, 1);});
 
             // ===== КЛИК ПО ФОНУ (только если не было drag) =====
             stage.addEventListener('click', function (e) {
@@ -2501,7 +1124,7 @@
                     clampPosition();
                     applyTransform();
                 }
-            }, { passive: false });
+            }, {passive: false});
 
             // ===== ПЕРЕТАСКИВАНИЕ МЫШЬЮ =====
             let wasDragged = false; // флаг: было ли реальное перемещение
@@ -2599,7 +1222,7 @@
                         img.classList.add('dragging');
                     }
                 }
-            }, { passive: true });
+            }, {passive: true});
 
             stage.addEventListener('touchmove', function (e) {
                 if (e.touches.length === 2 && isPinching) {
@@ -2637,7 +1260,7 @@
                         }
                     }
                 }
-            }, { passive: false });
+            }, {passive: false});
 
             stage.addEventListener('touchend', function (e) {
                 // Убираем класс dragging
@@ -2662,9 +1285,9 @@
 
                 // Если был drag — не даём click закрыть лайтбокс
                 if (wasDragged) {
-                    setTimeout(() => { wasDragged = false; }, 100);
+                    setTimeout(() => {wasDragged = false;}, 100);
                 }
-            }, { passive: true });
+            }, {passive: true});
 
         })();
     </script>
