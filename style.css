@@ -29,11 +29,12 @@ body {
 
 /* ---------- Шапка ---------- */
 header {
-    background: #0f2b0f;
     box-shadow: 0 6px 18px rgba(0, 20, 0, 0.2);
     position: sticky;
     top: 0;
     z-index: 100;
+    background: rgba(11, 36, 22, .96);
+    backdrop-filter: blur(14px) !important;
 }
 
 .navbar {
@@ -1089,11 +1090,6 @@ body.page-home .container-gl {
     padding: 0;
 }
 
-body.page-home header {
-    background: rgba(11, 36, 22, .96);
-    backdrop-filter: blur(14px);
-}
-
 body.page-home .hero {
     min-height: min(790px, calc(100svh - 78px));
     border: 0;
@@ -1105,6 +1101,7 @@ body.page-home .hero::before {
 
 body.page-home .hero-content {
     max-width: 790px;
+    margin-block: 20px;
 }
 
 body.page-home .hero-eyebrow {
@@ -1417,7 +1414,7 @@ body.page-home .hero-buttons {
     }
 }
 
-@media (max-width: 390px) {
+@media (max-width: 392px) {
     body.page-home .contact-item i {
         width: 20px;
         font-size: 1rem;
@@ -1488,7 +1485,7 @@ body.page-prices .price-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
     gap: 32px;
-    margin: 40px 0;
+    margin: 40px 20px;
 }
 
 body.page-prices .price-card {
@@ -1671,12 +1668,12 @@ body.page-prices footer {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 600px) {
     body.page-prices .price-grid {
         grid-template-columns: 1fr !important;
         gap: 20px !important;
         padding: 0 !important;
-        margin: 20px 0 !important;
+        margin: 20px 5px !important;
     }
 
     body.page-prices .price-card {
@@ -1719,12 +1716,6 @@ body.page-prices footer {
     }
 }
 
-@media (max-width: 536px) {
-    body.page-prices .page-title {
-        font-size: 2rem !important;
-    }
-}
-
 @media (max-width: 500px) {
     body.page-prices .phones-line {
         flex-direction: column;
@@ -1732,7 +1723,7 @@ body.page-prices footer {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 392px) {
 
     body.page-prices .nav-main a,
     body.page-prices .nav-secondary a {
@@ -1748,31 +1739,31 @@ body.page-prices footer {
 
 @media (max-width: 442px) {
     body.page-prices .page-title {
-        font-size: 1.9rem !important;
+        font-size: 2rem !important;
     }
 }
 
-@media (max-width: 423px) {
-    body.page-prices .page-title {
-        font-size: 1.8rem !important;
+@media(max-width: 770px) {
+    body.page-prices .info-banner {
+        padding: 20px 16px;
+        gap: 12px;
+        margin: 0 5px 30px !important;
     }
 }
 
-@media (max-width: 405px) {
-    body.page-prices .page-title {
-        font-size: 1.7rem !important;
+@media(max-width: 460px) {
+    body.page-prices .info-banner {
+        flex-direction: column;
+        align-items: center;
     }
-}
 
-@media (max-width: 385px) {
-    body.page-prices .page-title {
-        font-size: 1.6rem !important;
+    .info-banner-content h3 {
+        text-align: center;
+        font-size: 1.15rem !important;
     }
-}
 
-@media (max-width: 366px) {
-    body.page-prices .page-title {
-        font-size: 1.5rem !important;
+    .info-banner {
+        align-items: center !important;
     }
 }
 
@@ -1863,7 +1854,8 @@ body.page-prices {
 body.page-prices .info-banner {
     background: #ffffff;
     border: 2px solid #d9eaca;
-    border-left: 6px solid #5f9e4b; /* Зеленая полоска слева */
+    border-left: 6px solid #5f9e4b;
+    /* Зеленая полоска слева */
     border-radius: 16px;
     padding: 20px 24px;
     max-width: 750px;
@@ -1924,21 +1916,8 @@ body.page-prices .info-banner-content li:last-child {
 }
 
 body.page-prices .text-free {
-    color: #d9534f; /* Выделяем "БЕСПЛАТНО" красным */
-}
-
-/* Адаптив для телефонов */
-@media (max-width: 600px) {
-    body.page-prices .info-banner {
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 16px;
-        gap: 12px;
-    }
-
-    .info-banner-content h3 {
-        text-align: center;
-    }
+    color: #d9534f;
+    /* Выделяем "БЕСПЛАТНО" красным */
 }
 
 /* ============================================================

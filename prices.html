@@ -12,13 +12,13 @@
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function (m, e, t, r, i, k, a) {
-            m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments) };
+            m[i] = m[i] || function () {(m[i].a = m[i].a || []).push(arguments)};
             m[i].l = 1 * new Date();
-            for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) { return; } }
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) {return;} }
             k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
         })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=110847285', 'ym');
 
-        ym(110847285, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+        ym(110847285, 'init', {ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true});
     </script>
     <noscript>
         <div><img src="https://mc.yandex.ru/watch/110847285" style="position:absolute; left:-9999px;" alt="" /></div>
@@ -49,7 +49,7 @@
                         </a>
                         <a href="https://max.ru/u/f9LHodD0cOKPHEjYtFXiVAk6uju2dm1CEIRHN1bJzXYP_71BgOZwAefALdY"
                             target="_blank" class="btn-outline-green">
-                            <img src="photos/MAX-logo.jpg" alt="MAX">
+                            <img src="photos/MAX-logo.webp" alt="MAX">
                             MAX
                         </a>
                         <a href="https://vk.com/baza_otdixa_rasdolje" target="_blank" class="btn-outline-green">
@@ -80,10 +80,10 @@
                 id="searchCount"></p>
         </div>
 
-        
+
         <!-- Контент -->
         <h1 class="page-title">Наши цены</h1>
-                <div class="info-banner animate-on-scroll">
+        <div class="info-banner animate-on-scroll">
             <div class="info-banner-icon">
                 <i class="fas fa-info-circle"></i>
             </div>
@@ -93,7 +93,8 @@
                     <li><strong>Вход на территорию</strong> (без аренды беседки/домика) — 400 ₽ / взрослый</li>
                     <li>Дети с 7 до 14 лет — <strong>50%</strong> от стоимости взрослого</li>
                     <li>Дети до 7 лет — <strong class="text-free">БЕСПЛАТНО</strong></li>
-                    <li><strong>На территории:</strong> туалеты, рукомойники, детская и волейбольная площадка, парковка, песчаный пляж.</li>
+                    <li><strong>На территории:</strong> туалеты, рукомойники, детская и волейбольная площадка, парковка,
+                        песчаный пляж.</li>
                 </ul>
             </div>
         </div>
@@ -153,25 +154,35 @@
     <script>
         // ===== ДАННЫЕ КАРТОЧЕК =====
         const items = [
-            { name: "Беседка 1", price: "10 000 ₽", priceNote: "/ день", capacity: "до 20 человек", desc: "Просторная беседка для большой компании, оснащённая холодильником, чайником, столами, лавочками, мангалом. Хороший вариант для шумных застолий и праздников.", photos: ["photos/бес11.jpg", "photos/бес12.jpg", "photos/бес13.jpg", "photos/бес14.jpg", "photos/бес15.jpg"] },
-            { name: "Беседка 2", price: "4 000 ₽", priceNote: "/ день", capacity: "до 7 человек", desc: "Уютная беседка для небольшой компании. Есть холодильник, чайник, стол, лавочки, мангал. Подходит для тихих посиделок и семейного отдыха.", photos: ["photos/бес21.jpg", "photos/бес22.jpg", "photos/бес23.jpg", "photos/бес24.jpg", "photos/бес255.jpg"] },
-            { name: "Беседка 3", price: "5 000 ₽", priceNote: "/ день", capacity: "до 10 человек", desc: "Небольшая беседка с холодильником, чайником, столом, лавочками и мангалом. Отличное место для встреч с друзьями и коллегами.", photos: ["photos/бес31.jpg", "photos/бес32.jpg", "photos/бес33.jpg", "photos/бес34.jpg", "photos/бес35.jpg"] },
-            { name: "Беседка 4", price: "8 000 ₽", priceNote: "/ день", capacity: "до 16 человек", desc: "Просторная беседка для компаний, оборудованная холодильником, чайником, столами, лавочками, мангалом. Удобное расположение, рядом зелень и тишина.", photos: ["photos/бес41.jpg", "photos/бес42.jpg", "photos/бес43.jpg", "photos/бес44.jpg"] },
-            { name: "Беседка 5", price: "6 000 ₽", priceNote: "/ день", capacity: "до 12 человек", desc: "Уютная беседка для отдыха, с холодильником, чайником, столом, лавочками и мангалом. Подходит для спокойного времяпрепровождения в кругу близких.", photos: ["photos/бес51.jpg", "photos/бес52.jpg", "photos/бес53.jpg", "photos/бес54.jpg", "photos/бес55.jpg"] },
-            { name: "Беседка 6", price: "6 000 ₽", priceNote: "/ день", capacity: "до 12 человек", desc: "Просторная беседка с холодильником, чайником, столами, лавочками и мангалом. Идеальный выбор для тех, кто ценит комфорт и пространство.", photos: ["photos/бес61.jpg", "photos/бес62.jpg", "photos/бес63.jpg", "photos/бес64.jpg"] },
-            { name: "Кованая беседка", price: "3 000 ₽", priceNote: "/ день", capacity: "до 6 человек", desc: "Небольшая открытая беседка. Есть холодильник, чайник, стол и лавочки, мангал. Подходит для уютных посиделок на свежем воздухе.", photos: ["photos/ковбес1.jpg", "photos/ковбес2.jpg", "photos/ковбес3.jpg", "photos/ковбес4.jpg", "photos/ковбес5.jpg"] },
-            { name: "Сруб", price: "от 10 000 ₽", priceNote: "/ день", capacity: "до 16 человек", desc: "Уютный деревянный домик для отдыха небольшой компанией. Внутри есть холодильник, чайник, диван, стол, микроволновка, кондиционер. На веранде стол и лавочки. Рядом мангал и лавочка-качели. В холодное время года домик отапливается обогревателями.", photos: ["photos/сруб1.jpg", "photos/сруб2.jpg", "photos/сруб3.jpg", "photos/сруб4.jpg", "photos/сруб5.jpg"] },
-            { name: "Лаунж-зона ''Пергола''", price: "1 200 ₽", priceNote: "/ день", capacity: "2 места", desc: "Два удобных шезлонга с регулировкой спинки и небольшой столик для напитков или книг. Расположена на песчаном пляже. Идеальный вариант для тех, кто хочет насладиться солнцем и тишиной без лишней суеты.", photos: ["photos/пергола1.jpg", "photos/пергола2.jpg", "photos/пергола3.jpg", "photos/пергола4.jpg"] },
-            { name: "Красный домик", price: "от 10 000 ₽", priceNote: "/ день", capacity: "до 16 человек", id: "redhouse", desc: "Уютный домик для отдыха небольшой компанией. Идеально подходит для семейных посиделок и встреч с близкими. Внутри домика: холодильник, чайник, диван, столик, микроволновка. На веранде: большой стол и лавочки. Рядом мангальная зона.", photos: ["photos/крдом1.jpg", "photos/крдом2.jpg", "photos/крдом3.jpg", "photos/крдом4.jpg", "photos/крдом5.jpg", "photos/крдом6.jpg"] },
-            { name: "Синий домик", price: "от 6 000 ₽", priceOld: "от 12 000 ₽", priceNote: "/ день", capacity: "до 20 человек", capacityPromo: "Акция до 10 чел.", desc: "Отдельно стоящий домик с просторной верандой. Внутри есть холодильник, чайник, диван, стол, микроволновка, сплит-система. На веранде столы и лавочка. Рядом мангал и лавочка-качели. В холодное время года домик отапливается обогревателями.", extraInfo: "В летнее время вместимость на веранде до 20 человек. В зимнее время вместимость внутри домика до 15 человек. Цену уточняйте при бронировании.", photos: ["photos/синдом1.jpg", "photos/синдом2.jpg", "photos/синдом3.jpg", "photos/синдом4.jpg", "photos/синдом5.jpg", "photos/синдом6.jpg"] },
-            { name: "Зелёный домик", price: "от 6 000 ₽", priceOld: "от 12 000 ₽", priceNote: "/ день", capacity: "до 20 человек", capacityPromo: "Акция до 10 чел.", desc: "Домик с большой верандой, окружённый зеленью. Внутри есть холодильник, чайник, диван, стол, микроволновка, сплит-система. На веранде стол и лавочки. Рядом мангал и лавочка-качели. В холодное время года домик отапливается обогревателями.", extraInfo: "В летнее время вместимость на веранде до 20 человек. В зимнее время вместимость внутри домика до 15 человек. Цену уточняйте при бронировании.", photos: ["photos/зелдом1.jpg", "photos/зелдом2.jpg", "photos/зелдом3.jpg", "photos/зелдом4.jpg", "photos/зелдом5.jpg", "photos/зелдом6.jpg"] },
-            { name: "Пляжный дом", price: "от 7 000 ₽", priceOld: "от 14 000 ₽", priceNote: "/ день", capacity: "до 25 человек", capacityPromo: "Акция до 10 чел.", id: "beachhouse", desc: "Подходит для проведения любого мероприятия. Удобное расположение, панорамные окна, красивый вид на пляж и реку Камышинку. Просторная мангальная зона. Внутри столы, лавочки, 2 холодильника, микроволновка, чайник, рукомойник, сплит-система. В холодное время отапливается дровяной печкой.", photos: ["photos/плдом1.jpg", "photos/плдом2.jpg", "photos/плдом3.jpg", "photos/плдом4.jpg", "photos/плдом5.jpg"] },
-            { name: "Беседка Лофт", price: "от 13 000 ₽", priceNote: "/ день", capacity: "до 35 человек", id: "loft", desc: "Стильное и просторное место для отдыха большой компанией. Подходит для проведения любого мероприятия: дни рождения, корпоративы, свадьбы, встречи с друзьями. Есть холодильники, чайник, микроволновка, столы и лавочки, потолочные вентиляторы. Рядом мангальная зона.", photos: ["photos/лофт1.jpg", "photos/лофт2.jpg", "photos/лофт3.jpg", "photos/лофт4.jpg", "photos/лофт5.jpg", "photos/лофт6.jpg"] },
-            { name: "Большая беседка", price: "от 12 000 ₽", priceOld: "от 15 000 ₽", priceNote: "/ день", capacity: "до 60 человек", capacityPromo: "Акция до 20 чел.", id: "big", desc: "Просторное место для больших компаний и праздников. Подходит для свадеб, корпоративов, юбилеев и больших дружеских встреч. Оснащена холодильниками, чайником, микроволновкой, столами, лавочками. Установлена сплит-система. Рядом рукомойники и мангальная зона. В холодное время отапливается печкой-буржуйкой.", photos: ["photos/болшбес1.jpg", "photos/болшбес2.jpg", "photos/болшбес3.jpg", "photos/болшбес4.jpg", "photos/болшбес5.jpg", "photos/болшбес6.jpg", "photos/болшбес7.jpg"] },
-            { name: "Пирс, стоянка маломерных судов", price: "от 1 500 ₽", priceNote: "/ сутки", length: "20 метров", desc: "Длина пирса 20м. Глубина до 4 метра. Стоимость аренды — 250 рублей за 1 метр судна в сутки. При аренде от 1 месяца цена договорная.", photos: ["photos/пирс1.jpg", "photos/пирс2.jpg", "photos/пирс3.jpg", "photos/пирс4.jpg", "photos/пирс5.jpg"] },
-            { name: "Катамараны", price: "1 200 – 1 600 ₽", priceNote: "/ час", capacity: "до 4 человек", desc: "Отличный способ провести время на воде вдвоём или с семьёй. Подходит для спокойных прогулок по Камышинке и активного отдыха.", extraInfo: "Катамаран на 3 человека — 1 200 ₽/час, на 4 человека — 1 600 ₽/час.", photos: ["photos/катамаран1.jpg", "photos/катамаран2.jpg", "photos/катамаран3.jpg", "photos/катамаран4.jpg"] },
-            { name: "SUP-борды", price: "600 ₽", priceNote: "/ час", capacity: "до 2 человек", desc: "Отличный вариант для активного отдыха, занятий йогой на воде и красивых фотосессий. Лёгкие, устойчивые, подходят как для новичков, так и для опытных райдеров. В комплекте весло и спасательный жилет.", photos: ["photos/сап1.jpg", "photos/сап2.jpg", "photos/сап3.jpg", "photos/сап4.jpg"] }
+            {name: "Беседка 1", price: "10 000 ₽", priceNote: "/ день", capacity: "до 20 человек", desc: "Просторная беседка для большой компании, оснащённая холодильником, чайником, столами, лавочками, мангалом. Хороший вариант для шумных застолий и праздников.", photos: ["photos/бес11.jpg", "photos/бес12.jpg", "photos/бес13.jpg", "photos/бес14.jpg", "photos/бес15.jpg"]},
+            {name: "Беседка 2", price: "4 000 ₽", priceNote: "/ день", capacity: "до 7 человек", desc: "Уютная беседка для небольшой компании. Есть холодильник, чайник, стол, лавочки, мангал. Подходит для тихих посиделок и семейного отдыха.", photos: ["photos/бес21.jpg", "photos/бес22.jpg", "photos/бес23.jpg", "photos/бес24.jpg", "photos/бес255.jpg"]},
+            {name: "Беседка 3", price: "5 000 ₽", priceNote: "/ день", capacity: "до 10 человек", desc: "Небольшая беседка с холодильником, чайником, столом, лавочками и мангалом. Отличное место для встреч с друзьями и коллегами.", photos: ["photos/бес31.jpg", "photos/бес32.jpg", "photos/бес33.jpg", "photos/бес34.jpg", "photos/бес35.jpg"]},
+            {name: "Беседка 4", price: "8 000 ₽", priceNote: "/ день", capacity: "до 16 человек", desc: "Просторная беседка для компаний, оборудованная холодильником, чайником, столами, лавочками, мангалом. Удобное расположение, рядом зелень и тишина.", photos: ["photos/бес41.jpg", "photos/бес42.jpg", "photos/бес43.jpg", "photos/бес44.jpg"]},
+            {name: "Беседка 5", price: "6 000 ₽", priceNote: "/ день", capacity: "до 12 человек", desc: "Уютная беседка для отдыха, с холодильником, чайником, столом, лавочками и мангалом. Подходит для спокойного времяпрепровождения в кругу близких.", photos: ["photos/бес51.jpg", "photos/бес52.jpg", "photos/бес53.jpg", "photos/бес54.jpg", "photos/бес55.jpg"]},
+            {name: "Беседка 6", price: "6 000 ₽", priceNote: "/ день", capacity: "до 12 человек", desc: "Просторная беседка с холодильником, чайником, столами, лавочками и мангалом. Идеальный выбор для тех, кто ценит комфорт и пространство.", photos: ["photos/бес61.jpg", "photos/бес62.jpg", "photos/бес63.jpg", "photos/бес64.jpg"]},
+            {name: "Кованая беседка", price: "3 000 ₽", priceNote: "/ день", capacity: "до 6 человек", desc: "Небольшая открытая беседка. Есть холодильник, чайник, стол и лавочки, мангал. Подходит для уютных посиделок на свежем воздухе.", photos: ["photos/ковбес1.jpg", "photos/ковбес2.jpg", "photos/ковбес3.jpg", "photos/ковбес4.jpg", "photos/ковбес5.jpg"]},
+            {name: "Сруб", price: "от 10 000 ₽", priceNote: "/ день", capacity: "до 16 человек", desc: "Уютный деревянный домик для отдыха небольшой компанией. Внутри есть холодильник, чайник, диван, стол, микроволновка, кондиционер. На веранде стол и лавочки. Рядом мангал и лавочка-качели. В холодное время года домик отапливается обогревателями.", photos: ["photos/сруб1.jpg", "photos/сруб2.jpg", "photos/сруб3.jpg", "photos/сруб4.jpg", "photos/сруб5.jpg"]},
+            {name: "Лаунж-зона ''Пергола''", price: "1 200 ₽", priceNote: "/ день", capacity: "2 места", desc: "Два удобных шезлонга с регулировкой спинки и небольшой столик для напитков или книг. Расположена на песчаном пляже. Идеальный вариант для тех, кто хочет насладиться солнцем и тишиной без лишней суеты.", photos: ["photos/пергола1.webp", "photos/пергола2.jpg", "photos/пергола3.jpg", "photos/пергола4.webp"]},
+            {name: "Красный домик", price: "от 10 000 ₽", priceNote: "/ день", capacity: "до 16 человек", id: "redhouse", desc: "Уютный домик для отдыха небольшой компанией. Идеально подходит для семейных посиделок и встреч с близкими. Внутри домика: холодильник, чайник, диван, столик, микроволновка. На веранде: большой стол и лавочки. Рядом мангальная зона.", photos: ["photos/крдом1.jpg", "photos/крдом2.jpg", "photos/крдом3.jpg", "photos/крдом4.jpg", "photos/крдом5.jpg", "photos/крдом6.jpg"]},
+            {name: "Синий домик", price: "от 6 000 ₽", priceOld: "от 12 000 ₽", priceNote: "/ день", capacity: "до 20 человек", capacityPromo: "Акция до 10 чел.", desc: "Отдельно стоящий домик с просторной верандой. Внутри есть холодильник, чайник, диван, стол, микроволновка, сплит-система. На веранде столы и лавочка. Рядом мангал и лавочка-качели. В холодное время года домик отапливается обогревателями.", extraInfo: "В летнее время вместимость на веранде до 20 человек. В зимнее время вместимость внутри домика до 15 человек. Цену уточняйте при бронировании.", photos: ["photos/синдом1.jpg", "photos/синдом2.jpg", "photos/синдом3.jpg", "photos/синдом4.jpg", "photos/синдом5.jpg", "photos/синдом6.jpg"]},
+            {name: "Зелёный домик", price: "от 6 000 ₽", priceOld: "от 12 000 ₽", priceNote: "/ день", capacity: "до 20 человек", capacityPromo: "Акция до 10 чел.", desc: "Домик с большой верандой, окружённый зеленью. Внутри есть холодильник, чайник, диван, стол, микроволновка, сплит-система. На веранде стол и лавочки. Рядом мангал и лавочка-качели. В холодное время года домик отапливается обогревателями.", extraInfo: "В летнее время вместимость на веранде до 20 человек. В зимнее время вместимость внутри домика до 15 человек. Цену уточняйте при бронировании.", photos: ["photos/зелдом1.webp", "photos/зелдом2.jpg", "photos/зелдом3.jpg", "photos/зелдом4.jpg", "photos/зелдом5.jpg", "photos/зелдом6.jpg"]},
+            {name: "Пляжный дом", price: "от 7 000 ₽", priceOld: "от 14 000 ₽", priceNote: "/ день", capacity: "до 25 человек", capacityPromo: "Акция до 10 чел.", id: "beachhouse", desc: "Подходит для проведения любого мероприятия. Удобное расположение, панорамные окна, красивый вид на пляж и реку Камышинку. Просторная мангальная зона. Внутри столы, лавочки, 2 холодильника, микроволновка, чайник, рукомойник, сплит-система. В холодное время отапливается дровяной печкой.", photos: ["photos/плдом1.webp", "photos/плдом2.jpg", "photos/плдом3.jpg", "photos/плдом4.jpg", "photos/плдом5.jpg"]},
+            {name: "Беседка Лофт", price: "от 13 000 ₽", priceNote: "/ день", capacity: "до 35 человек", id: "loft", desc: "Стильное и просторное место для отдыха большой компанией. Подходит для проведения любого мероприятия: дни рождения, корпоративы, свадьбы, встречи с друзьями. Есть холодильники, чайник, микроволновка, столы и лавочки, потолочные вентиляторы. Рядом мангальная зона.", photos: ["photos/лофт1.jpg", "photos/лофт2.webp", "photos/лофт3.webp", "photos/лофт4.webp", "photos/лофт5.webp", "photos/лофт6.webp"]},
+            {name: "Большая беседка", price: "от 12 000 ₽", priceOld: "от 15 000 ₽", priceNote: "/ день", capacity: "до 60 человек", capacityPromo: "Акция до 20 чел.", id: "big", desc: "Просторное место для больших компаний и праздников. Подходит для свадеб, корпоративов, юбилеев и больших дружеских встреч. Оснащена холодильниками, чайником, микроволновкой, столами, лавочками. Установлена сплит-система. Рядом рукомойники и мангальная зона. В холодное время отапливается печкой-буржуйкой.", photos: ["photos/болшбес1.jpg", "photos/болшбес2.webp", "photos/болшбес3.webp", "photos/болшбес4.webp", "photos/болшбес5.webp", "photos/болшбес6.jpg", "photos/болшбес7.jpg"]},
+            {name: "Пирс, стоянка маломерных судов", price: "от 1 500 ₽", priceNote: "/ сутки", length: "20 метров", desc: "Длина пирса 20м. Глубина до 4 метра. Стоимость аренды — 250 рублей за 1 метр судна в сутки. При аренде от 1 месяца цена договорная.", photos: ["photos/пирс1.jpg", "photos/пирс2.jpg", "photos/пирс3.jpg", "photos/пирс4.jpg", "photos/пирс5.webp"]},
+            {name: "Катамараны", price: "1 200 – 1 600 ₽", priceNote: "/ час", capacity: "до 4 человек", desc: "Отличный способ провести время на воде вдвоём или с семьёй. Подходит для спокойных прогулок по Камышинке и активного отдыха.", extraInfo: "Катамаран на 3 человека — 1 200 ₽/час, на 4 человека — 1 600 ₽/час.", photos: ["photos/катамаран1.jpg", "photos/катамаран2.jpg", "photos/катамаран3.jpg", "photos/катамаран4.png"]},
+            {name: "SUP-борды", price: "600 ₽", priceNote: "/ час", capacity: "до 2 человек", desc: "Отличный вариант для активного отдыха, занятий йогой на воде и красивых фотосессий. Лёгкие, устойчивые, подходят как для новичков, так и для опытных райдеров. В комплекте весло и спасательный жилет.", photos: ["photos/сап1.jpg", "photos/сап2.webp", "photos/сап3.webp", "photos/сап4.jpg"]}
         ];
+
+        // Функция для красивой заглушки
+        function showPriceError(img) {
+            img.onerror = null;
+            let name = img.alt || 'Фото';
+            // Заменяем картинку на div с заглушкой
+            img.outerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;flex-shrink:0;background:#2a3d24;color:white;text-align:center;padding:10px;box-sizing:border-box;overflow:hidden;word-wrap:break-word;overflow-wrap:break-word;">
+        <div style="font-size:1.2rem;font-weight:bold;line-height:1.3;max-width:100%;">Фото не прогрузилось :(</div>
+        <div style="font-size:0.9rem;font-weight:normal;margin-top:8px;line-height:1.3;max-width:100%;">${name}</div></div>`;
+        }
 
         // ===== ЗАГЛУШКА ДЛЯ ФОТО =====
         function getPhotoUrl(photoPath, cardName, photoIndex) {
@@ -194,7 +205,7 @@
             for (let i = 0; i < slidesCount; i++) {
                 let photoUrl = hasPhotos ? photoList[i] : null;
                 if (!photoUrl) photoUrl = getPhotoUrl(null, item.name, i);
-                sliderImagesHtml += `<img class="slider-img" src="${photoUrl}" alt="${item.name} - фото ${i + 1}" onerror="this.onerror=null; this.outerHTML = '<div style=\\'display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;flex-shrink:0;background:#2a3d24;color:white;font-size:1.2rem;font-weight:bold;text-align:center;padding:10px;box-sizing:border-box;\\'><div>Фото не прогрузилось или временно недоступно :(</div><div style=\\'font-size:0.9rem;font-weight:normal;margin-top:8px;\\'>${item.name} - фото ${i + 1}</div></div>';">`;
+                sliderImagesHtml += `<img class="slider-img" src="${photoUrl}" alt="${item.name} - фото ${i + 1}" loading="lazy" onerror="showPriceError(this)">`;
             }
 
             const buttonsHtml = (slidesCount > 1) ? `
@@ -252,18 +263,18 @@
                     }
                 }
 
-                function nextSlide() { currentIndex = (currentIndex + 1) % totalSlides; updateSlider(); }
-                function prevSlide() { currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; updateSlider(); }
+                function nextSlide() {currentIndex = (currentIndex + 1) % totalSlides; updateSlider();}
+                function prevSlide() {currentIndex = (currentIndex - 1 + totalSlides) % totalSlides; updateSlider();}
 
                 if (prevBtn) prevBtn.addEventListener('click', prevSlide);
                 if (nextBtn) nextBtn.addEventListener('click', nextSlide);
 
                 dots.forEach((dot, i) => {
-                    dot.addEventListener('click', () => { currentIndex = i; updateSlider(); });
+                    dot.addEventListener('click', () => {currentIndex = i; updateSlider();});
                 });
 
                 let touchStartX = 0;
-                container.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+                container.addEventListener('touchstart', (e) => {touchStartX = e.changedTouches[0].screenX;});
                 container.addEventListener('touchend', (e) => {
                     const diff = e.changedTouches[0].screenX - touchStartX;
                     if (Math.abs(diff) > 50) diff > 0 ? prevSlide() : nextSlide();
@@ -281,10 +292,10 @@
                 window.addEventListener('load', function () {
                     const offset = 195;
                     const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
-                    window.scrollTo({ top: targetPosition - offset, behavior: 'smooth' });
+                    window.scrollTo({top: targetPosition - offset, behavior: 'smooth'});
                     target.style.transition = 'box-shadow 0.3s';
                     target.style.boxShadow = '0 0 0 4px #5f9e4b';
-                    setTimeout(() => { target.style.boxShadow = ''; }, 3000);
+                    setTimeout(() => {target.style.boxShadow = '';}, 3000);
                 });
             }
         }
@@ -296,7 +307,7 @@
                 entries.forEach(entry => {
                     if (entry.isIntersecting) entry.target.classList.add('visible');
                 });
-            }, { threshold: 0.1 });
+            }, {threshold: 0.1});
             elements.forEach(el => observer.observe(el));
         });
 
@@ -313,7 +324,7 @@
             backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
         });
         backToTop.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({top: 0, behavior: 'smooth'});
         });
 
         // ===== ПОИСК =====
@@ -522,7 +533,7 @@
                     void img.offsetWidth;
                     img.classList.remove(inClass);
 
-                    setTimeout(() => { isAnimating = false; }, 350);
+                    setTimeout(() => {isAnimating = false;}, 350);
                 }, 300);
             }
 
@@ -537,8 +548,8 @@
 
             // ===== КНОПКИ =====
             closeBtn.addEventListener('click', closeLightbox);
-            prevBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(currentIndex - 1, -1); });
-            nextBtn.addEventListener('click', function (e) { e.stopPropagation(); showSlide(currentIndex + 1, 1); });
+            prevBtn.addEventListener('click', function (e) {e.stopPropagation(); showSlide(currentIndex - 1, -1);});
+            nextBtn.addEventListener('click', function (e) {e.stopPropagation(); showSlide(currentIndex + 1, 1);});
 
             // ===== КЛИК ПО ФОНУ =====
             stage.addEventListener('click', function (e) {
@@ -577,7 +588,7 @@
                     clampPosition();
                     applyTransform();
                 }
-            }, { passive: false });
+            }, {passive: false});
 
             // ===== ПЕРЕТАСКИВАНИЕ МЫШЬЮ =====
             stage.addEventListener('mousedown', function (e) {
@@ -657,7 +668,7 @@
                     wasDragged = false;
                     if (scale > 1) img.classList.add('dragging');
                 }
-            }, { passive: true });
+            }, {passive: true});
 
             stage.addEventListener('touchmove', function (e) {
                 if (e.touches.length === 2 && isPinching) {
@@ -688,7 +699,7 @@
                         if (Math.abs(dx) > 10 || Math.abs(dy) > 10) touchMoved = true;
                     }
                 }
-            }, { passive: false });
+            }, {passive: false});
 
             stage.addEventListener('touchend', function (e) {
                 img.classList.remove('dragging');
@@ -710,9 +721,9 @@
                 }
 
                 if (wasDragged) {
-                    setTimeout(() => { wasDragged = false; }, 100);
+                    setTimeout(() => {wasDragged = false;}, 100);
                 }
-            }, { passive: true });
+            }, {passive: true});
 
         })();
     </script>
